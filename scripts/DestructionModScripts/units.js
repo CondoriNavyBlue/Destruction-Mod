@@ -6320,7 +6320,7 @@ NavanaxLaserPos.forEach(pos => {
 });
 Navanax.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Plasma_Missile_Mount", {
-        reload: 100,
+        reload: 90,
         x: 0,
         y: 12,
         shadow: 5,
@@ -6337,7 +6337,7 @@ Navanax.weapons.add(
         range(){
             return 420;
         },
-        bullet: extend(FlakBulletType, 3, 240, {
+        bullet: extend(FlakBulletType, 3, 300, {
             hitTile(b, build, x, y, initialHealth, direct){
                 this.super$hitTile(b, build, x, y, initialHealth, direct);
                 if(build != null){
@@ -6400,7 +6400,7 @@ Navanax.weapons.add(
             fragBullets: 3,
             fragVelocityMin: 0.8,
             fragRandomSpread: 45,
-            fragBullet: extend(FlakBulletType, 3, 160, {
+            fragBullet: extend(FlakBulletType, 3, 200, {
                 hitTile(b, build, x, y, initialHealth, direct){
                     this.super$hitTile(b, build, x, y, initialHealth, direct);
                     if(build != null){
@@ -6463,7 +6463,7 @@ Navanax.weapons.add(
                 fragBullets: 5,
                 fragVelocityMin: 0.8,
                 fragRandomSpread: 45,
-                fragBullet: extend(MissileBulletType, 4, 80, {
+                fragBullet: extend(MissileBulletType, 4, 100, {
                     hitTile(b, build, x, y, initialHealth, direct){
                         this.super$hitTile(b, build, x, y, initialHealth, direct);
                         if(build != null){
@@ -6532,7 +6532,7 @@ Navanax.weapons.add(
         rotate: true,
         x: 17.5,
         y: -6.5,
-        reload: 60,
+        reload: 50,
         shake: 3,
         rotateSpeed: 2.2,
         shadow: 30,
@@ -6545,7 +6545,7 @@ Navanax.weapons.add(
         },
         shoot: extend(ShootPattern, {
             shots: 2,
-            shotDelay: 10
+            shotDelay: 5
         }),
         bullet: extend(EmpBulletType, {
             hitTile(b, build, x, y, initialHealth, direct){
@@ -6567,9 +6567,9 @@ Navanax.weapons.add(
                 }
             },
             reflectable: false,
-            damage: 500,
+            damage: 660,
             radius: 150,
-            splashDamage: 800,
+            splashDamage: 1000,
             splashDamageRadius: 150,
             shieldDamageMultiplier: 2,
             speed: 5,
