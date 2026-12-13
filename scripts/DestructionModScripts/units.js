@@ -43,7 +43,6 @@ const Gamma = extend(UnitType, "Destructor_Gamma", {
 });
 Gamma.constructor = () => extend(UnitEntity, {});
 Gamma.aiController = () => extend(BuilderAI, {});
-//Gamma.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Gamma.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Small_Mount_Weapon",{
         top: false,
@@ -90,6 +89,7 @@ Gamma.weapons.add(
     })
 );
 Gamma.abilities.add(
+    StatusFieldAbility(statusEffects.boosting, 30*60, 10*60, 120),
     abilities.rage(4),
     abilities.regen(500)
 );
@@ -120,7 +120,6 @@ const Dagger = extend(UnitType, "Destructor_Dagger", {
     }
 });
 Dagger.constructor = () => extend(MechUnit, {});
-//Dagger.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Dagger.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Large_Weapon",{
         reload: 20,
@@ -194,7 +193,6 @@ const Mace = extend(UnitType, "Destructor_Mace",{
     }
 });
 Mace.constructor = () => extend(MechUnit, {});
-//Mace.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Mace.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Flamethrower", {
         top: false,
@@ -279,7 +277,6 @@ const Fortress = extend(UnitType, "Destructor_Fortress",{
     }
 });
 Fortress.constructor = () => extend(MechUnit, {});
-//Fortress.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Fortress.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Artillery", {
         top: false,
@@ -506,7 +503,6 @@ const Scepter = extend(UnitType, "Destructor_Scepter", {
     }
 });
 Scepter.constructor = () => extend(MechUnit, {});
-//Scepter.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Scepter.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Scepter_Weapon",{
         top: false,
@@ -783,7 +779,6 @@ const Reign = extend(UnitType, "Destructor_Reign", {
     }
 });
 Reign.constructor = () => extend(MechUnit, {});
-//Reign.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Reign.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Reign_Weapon",{
         top: false,
@@ -1000,7 +995,6 @@ const Flare = extend(UnitType, "Destructor_Flare", {
     }
 });
 Flare.constructor = () => extend(UnitEntity, {});
-//Flare.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Flare.weapons.add(
     extend(Weapon,{
         x: 0,
@@ -1094,7 +1088,6 @@ const Horizon = extend(UnitType, "Destructor_Horizon", {
     }
 });
 Horizon.constructor = () => extend(UnitEntity, {});
-//Horizon.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Horizon.weapons.add(
     extend(Weapon, {
         minShootVelocity: 0.8,
@@ -1185,7 +1178,6 @@ const Zenith = extend(UnitType, "Destructor_Zenith", {
     }
 });
 Zenith.constructor = () => extend(UnitEntity, {});
-//Zenith.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Zenith.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Zenith_Missile",{
         reload: 30,
@@ -1457,7 +1449,6 @@ const Antumbra = extend(UnitType, "Destructor_Antumbra", {
     }
 });
 Antumbra.constructor = () => extend(UnitEntity, {});
-//Antumbra.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Antumbra.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Super_Missile_Mount",{
         x: 22,
@@ -1636,7 +1627,6 @@ const Eclipse = extend(UnitType, "Destructor_Eclipse", {
     }
 });
 Eclipse.constructor = ()=> extend(UnitEntity,{});
-//Eclipse.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Eclipse.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Large_Artillery",{
         x: 11,
@@ -1971,7 +1961,6 @@ const Nova = extend(UnitType, "Destructor_Nova",{
     }
 });
 Nova.constructor = () => extend(MechUnit, {});
-//Nova.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Nova.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Heal_Weapon",{
         top: false,
@@ -2047,7 +2036,6 @@ const Pulsar = extend(UnitType, "Destructor_Pulsar", {
     }
 });
 Pulsar.constructor = () => extend(MechUnit, {});
-//Pulsar.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Pulsar.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Heal_Shotgun_Weapon",{
         top: false,
@@ -2150,7 +2138,6 @@ const Quasar = extend(UnitType, "Destructor_Quasar",{
     }
 });
 Quasar.constructor = () => extend(MechUnit, {});
-//Quasar.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Quasar.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Beam_Weapon",{
         top: false,
@@ -2252,7 +2239,6 @@ const Vela = extend(UnitType, "Destructor_Vela", {
     }
 });
 Vela.constructor = () => extend(MechUnit, {});
-//Vela.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Vela.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Vela_Weapon",{
         mirror: false,
@@ -2419,7 +2405,8 @@ Vela.weapons.add(
 );
 Vela.abilities.add(
     abilities.rage(4),
-    abilities.regen(500)
+    abilities.regen(500),
+    RepairFieldAbility(100,30,120)
 );
 
 //Destructor Corvus
@@ -2490,7 +2477,6 @@ const Corvus = extend(UnitType, "Destructor_Corvus", {
     }
 });
 Corvus.constructor = () => extend(LegsUnit, {});
-//Corvus.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Corvus.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Corvus_Weapon",{
         shootSound: Sounds.shootCorvus,
@@ -2776,7 +2762,6 @@ const Crawler = extend(UnitType, "Destructor_Crawler", {
 });
 Crawler.constructor = () => extend(MechUnit, {});
 Crawler.aiController = () => extend(SuicideAI, {});
-//Crawler.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Crawler.weapons.add(
     extend(Weapon,{
         targetUnderBlocks: false,
@@ -2862,7 +2847,6 @@ const Atrax = extend(UnitType, "Destructor_Atrax", {
     }
 });
 Atrax.constructor = () => extend(LegsUnit, {});
-//Atrax.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Atrax.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Atrax_Weapon", {
         top: false,
@@ -2947,7 +2931,6 @@ const Spiroct = extend(UnitType, "Destructor_Spiroct",{
     }
 });
 Spiroct.constructor = () => extend(LegsUnit, {});
-//Spiroct.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Spiroct.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Spiroct_Weapon", {
         shootY: 4,
@@ -3178,7 +3161,6 @@ const Arkyid = extend(UnitType, "Destructor_Arkyid", {
     }
 });
 Arkyid.constructor = () => extend(LegsUnit, {});
-//Arkyid.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 let ArkyidSap = extend(SapBulletType,{
     sapStrength: 0.85,
     length: 85,
@@ -3380,7 +3362,6 @@ const Toxopid = extend(UnitType, "Destructor_Toxopid", {
     }
 });
 Toxopid.constructor = () => extend(LegsUnit, {});
-//Toxopid.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Toxopid.weapons.add(
     extend(Weapon,{
         draw(unit, mount) {
@@ -3799,7 +3780,6 @@ const Mono = extend(UnitType, "Miner_Mono", {
 });
 Mono.constructor = () => extend(UnitEntity, {});
 Mono.aiController = () => extend(MinerAI, {});
-//Mono.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Mono.abilities.add(
     abilities.regen(62.5),
     abilities.rage(2)
@@ -3842,7 +3822,6 @@ const Poly = extend(UnitType, "Builder_Poly", {
     }
 });
 Poly.constructor = () => extend(UnitEntity, {});
-//Poly.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Poly.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Poly_Weapon",{
         top: false,
@@ -3945,7 +3924,6 @@ const Mega = extend(UnitType, "Destructor_Mega",{
     }
 });
 Mega.constructor = () => extend(PayloadUnit, {});
-//Mega.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Mega.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Heal_Weapon_Mount",{
         shootSound: Sounds.shootLaser,
@@ -4085,7 +4063,6 @@ const Quad = extend(UnitType, "Destructor_Quad", {
     }
 })
 Quad.constructor = () => extend(PayloadUnit, {});
-//Quad.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Quad.weapons.add(
     extend(Weapon,{
         x: 0,
@@ -4372,9 +4349,11 @@ const Oct = extend(UnitType, "Athena_Oct", {
 });
 Oct.constructor = () => extend(PayloadUnit, {});
 Oct.aiController = () => extend(DefenderAI, {});
-//Oct.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
-Oct.abilities.add(
+Oct.immunities.add(statusEffects.blessing);
+Oct.abilities.addAll(
     ForceFieldAbility(200,1000/60,25000,600,10,0),
+    RepairFieldAbility(250,30,200),
+    StatusFieldAbility(statusEffects.blessing, 30*60, 10*60, 200),
     abilities.regen(1000),
     abilities.rage(4)
 );
@@ -4413,7 +4392,6 @@ const Risso = extend(UnitType, "Destructor_Risso",{
     }
 });
 Risso.constructor = () => extend(UnitWaterMove, {});
-//Risso.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Risso.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Mount_Weapon",{
         reload: 10,
@@ -4537,7 +4515,6 @@ const Minke = extend(UnitType, "Destructor_Minke", {
     }
 });
 Minke.constructor = () => extend(UnitWaterMove, {});
-//Minke.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Minke.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Mount_Weapon",{
         reload: 8,
@@ -4664,7 +4641,6 @@ const Bryde = extend(UnitType, "Destructor_Bryde", {
     }
 });
 Bryde.constructor = () => extend(UnitWaterMove, {});
-//Bryde.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Bryde.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Missile_Mount", {
         reload: 8,
@@ -4819,7 +4795,6 @@ const Sei = extend(UnitType, "Destructor_Sei",{
     }
 });
 Sei.constructor = () => extend(UnitWaterMove, {});
-//Sei.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Sei.weapons.add(
     extend(Weapon,"destructionmod-Destructor_Large_Bullet_Mount",{
         reload: 18,
@@ -5004,7 +4979,6 @@ const Omura = extend(UnitType, "Destructor_Omura", {
     }
 });
 Omura.constructor = () => extend(UnitWaterMove, {});
-//Omura.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Omura.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Large_Artillery", {
         y: -18,
@@ -5375,7 +5349,6 @@ const Retusa = extend(UnitType, "Destructor_Retusa", {
     }
 });
 Retusa.constructor = () => extend(UnitWaterMove, {});
-//Retusa.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Retusa.weapons.add(
     extend(Weapon, "destructionmod-Repair_Beam_Weapon_Center", {
         shootSound: Sounds.shootLaser,
@@ -5581,7 +5554,6 @@ const Oxynoe = extend(UnitType, "Destructor_Oxynoe", {
     }
 });
 Oxynoe.constructor = () => extend(UnitWaterMove, {});
-//Oxynoe.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Oxynoe.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Plasma_Mount_Weapon", {
         reload: 5,
@@ -5699,7 +5671,6 @@ const Cyerce = extend(UnitType, "Destructor_Cyerce",{
     }
 });
 Cyerce.constructor = () => extend(UnitWaterMove, {});
-//Cyerce.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Cyerce.weapons.add(
     extend(Weapon, "destructionmod-Destructor_Repair_Beam_Weapon_Center", {
         x: 11,
@@ -6006,7 +5977,6 @@ const Aegires = extend(UnitType, "Destructor_Aegires", {
     }
 });
 Aegires.constructor = () => extend(UnitWaterMove, {});
-//Aegires.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 Aegires.weapons.add(
     extend(PointDefenseWeapon, "destructionmod-Destructor_Point_Defense_Mount",{
         x: 12.5,
@@ -6167,7 +6137,6 @@ const Navanax = extend(UnitType, "Destructor_Navanax", {
     }
 });
 Navanax.constructor = () => extend(UnitWaterMove, {});
-//Navanax.immunities.addAll(StatusEffects.burning , StatusEffects.freezing, StatusEffects.wet, StatusEffects.muddy, StatusEffects.melting, StatusEffects.sapped, StatusEffects.electrified, StatusEffects.sporeSlowed, StatusEffects.tarred, StatusEffects.overdrive, StatusEffects.shocked, StatusEffects.blasted, StatusEffects.corroded, statusEffects.miniElectrified);
 let NavanaxLaserPos = [
     {x: 21, y: -29.25}, {x: -21, y: -29.25},
     {x: 21, y: 12.5}, {x: -21, y: 12.5}

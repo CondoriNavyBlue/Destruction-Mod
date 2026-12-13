@@ -1,7 +1,7 @@
 const GlobalData = require("DestructionModScripts/GlobalData");
 
 const Destructed = extend(StatusEffect,"Destructed",{
-    localizedName: "Destructed",
+    localizedName: "destructed",
     color: Color.valueOf("ff0000"),
     effect: Fx.flakExplosion,
     effectChance: 0.15,
@@ -59,7 +59,38 @@ const MiniElectrified = extend(StatusEffect, "MiniElectrified", {
     }, {followParent: true, rotWithParent: true})
 });
 
+const Blessing = extend(StatusEffect, "Blessing", {
+    localizedName: "blessing",
+    color: Color.valueOf("ed655a"),
+    healthMultiplier: 1.5,
+    damage: -500/60,
+    draw(unit){
+        this.super$draw(unit);
+        Draw.z(109);
+        Draw.color(Color.valueOf("ffffff80"));
+        Lines.stroke(2);
+        Lines.poly(unit.x, unit.y, 6, unit.hitSize*0.7, Time.time);
+    }
+});
+
+const Boosting = extend(StatusEffect, "Boosting", {
+    localizedName: "boosting",
+    color: Color.valueOf("ed655a"),
+    damageMultiplier: 1.25,
+    speedMultiplier: 1.25,
+    reloadMultiplier: 1.25,
+    draw(unit){
+        this.super$draw(unit);
+        Draw.z(109);
+        Draw.color(Color.valueOf("ff404080"));
+        Lines.stroke(2);
+        Lines.poly(unit.x, unit.y, 6, unit.hitSize*0.7, -Time.time);
+    }
+});
+
 module.exports = {
     destructed: Destructed,
-    miniElectrified: MiniElectrified
+    miniElectrified: MiniElectrified,
+    blessing: Blessing,
+    boosting: Boosting
 }
