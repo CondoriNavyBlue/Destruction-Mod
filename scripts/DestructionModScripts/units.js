@@ -2406,7 +2406,18 @@ Vela.weapons.add(
 Vela.abilities.add(
     abilities.rage(4),
     abilities.regen(500),
-    RepairFieldAbility(100,30,120)
+    extend(RepairFieldAbility,100,30,120,{
+        activeEffect: Effect(22, e => {
+            Draw.color(Color.valueOf("ed655a"));
+            Lines.stroke(e.fout() * 2);
+            Lines.circle(e.x, e.y, 4 + e.finpow() * e.rotation);
+        }),
+        healEffect: Effect(11, e => {
+            Draw.color(Color.valueOf("ed655a"));
+            Lines.stroke(e.fout() * 2);
+            Lines.circle(e.x, e.y, 2 + e.finpow() * 7);
+        }),
+    })
 );
 
 //Destructor Corvus
@@ -4352,7 +4363,18 @@ Oct.aiController = () => extend(DefenderAI, {});
 Oct.immunities.add(statusEffects.blessing);
 Oct.abilities.addAll(
     ForceFieldAbility(200,1000/60,25000,600,10,0),
-    RepairFieldAbility(250,30,200),
+    extend(RepairFieldAbility,250,30,200,{
+        activeEffect: Effect(22, e => {
+            Draw.color(Color.valueOf("ed655a"));
+            Lines.stroke(e.fout() * 2);
+            Lines.circle(e.x, e.y, 4 + e.finpow() * e.rotation);
+        }),
+        healEffect: Effect(11, e => {
+            Draw.color(Color.valueOf("ed655a"));
+            Lines.stroke(e.fout() * 2);
+            Lines.circle(e.x, e.y, 2 + e.finpow() * 7);
+        }),
+    }),
     StatusFieldAbility(statusEffects.blessing, 30*60, 10*60, 200),
     abilities.regen(1000),
     abilities.rage(4)

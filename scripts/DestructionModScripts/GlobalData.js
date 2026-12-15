@@ -21,10 +21,12 @@ Events.run(Trigger.update, () => {
 });
 
 Events.on(UnitDamageEvent, e => {
-    let unit = e.unit;
+    let unit = e.unit
+    print(unit);
     if(unit != null){
         regentime.put(unit,Time.time);
     }
+    print(regentime);
 });
 
 module.exports = {

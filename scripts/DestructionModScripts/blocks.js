@@ -97,7 +97,7 @@ const GoldWall = extend(Wall, "Gold_Wall", {
     size: 1,
     absorbLasers: true,
     chanceDeflect: 2.5,
-    armor: 90,
+    armor: 100,
     category: Category.defense,
     requirements: ItemStack.with(items.gold,8),
     buildVisibility: BuildVisibility.shown,
@@ -110,7 +110,7 @@ const GoldWallLarge = extend(Wall, "Gold_Wall_Large", {
     health: 15000,
     absorbLasers: true,
     chanceDeflect: 3,
-    armor: 90,
+    armor: 100,
     size: 2,
     category: Category.defense,
     requirements: ItemStack.with(items.gold,32),
@@ -123,6 +123,7 @@ const DiamondWall = extend(Wall, "Diamond_Wall", {
     localizedName: "Diamond Wall",
     health: 6250,
     size: 1,
+    absorbLasers: true,
     armor: 150,
     chanceDeflect: 15,
     category: Category.defense,
@@ -135,7 +136,8 @@ const DiamondWall = extend(Wall, "Diamond_Wall", {
 const DiamondWallLarge = extend(Wall, "Diamond_Wall_Large", {
     localizedName: "Large Diamond Wall",
     health: 25000,
-    chanceDeflect: 3,
+    chanceDeflect: 15,
+    absorbLasers: true,
     size: 2,
     armor: 150,
     category: Category.defense,
@@ -150,11 +152,11 @@ const DestructionWall = extend(Wall, "Destruction_Wall", {
     health: 10000,
     size: 1,
     absorbLasers: true,
-    chanceDeflect: 40,
+    chanceDeflect: 50,
     lightningChance: 0.3,
-    lightningDamage: 80,
-    lightningLength: 24,
-    armor: 250,
+    lightningDamage: 100,
+    lightningLength: 30,
+    armor: 300,
     insulated: true,
     lightningColor: Color.valueOf("ed655a"),
     flashHit: true,
@@ -175,7 +177,7 @@ const DestructionWallLarge = extend(Wall, "Destruction_Wall_Large", {
     lightningChance: 0.3,
     lightningDamage: 100,
     lightningLength: 30,
-    armor: 250,
+    armor: 300,
     insulated: true,
     lightningColor: Color.valueOf("ed655a"),
     flashHit: true,
@@ -388,6 +390,34 @@ const DestructionDrill = extend(Drill, "Destruction_Drill", {
 });
 DestructionDrill.consumePower(6);
 DestructionDrill.consumeLiquid(Liquids.slag,0.025).boost();
+
+//------------------------------Liquids-----------------------------
+
+const DestructionMiniPump = extend(Pump, "Destruction_Mini_Pump", {
+    localizedName: "Destruction Mini Pump",
+    pumpAmount: 0.5,
+    liquidCapacity: 750,
+    hasPower: true,
+    size: 2,
+    health: 1000,
+    buildVisibility: BuildVisibility.shown,
+    category: Category.liquid,
+    requirements: ItemStack.with(Items.copper,125 , Items.metaglass,60 , Items.titanium,50 , items.iron,30 , items.sodiumBattery,40),
+});
+DestructionMiniPump.consumePower(0.6);
+
+const DestructionPump = extend(Pump, "Destruction_Pump", {
+    localizedName: "Destruction Pump",
+    pumpAmount: 0.6666666,
+    liquidCapacity: 1000,
+    hasPower: true,
+    size: 3,
+    health: 1900,
+    buildVisibility: BuildVisibility.shown,
+    category: Category.liquid,
+    requirements: ItemStack.with(Items.copper,200 , Items.metaglass,100 , Items.thorium,50 , items.iron,50 , items.gold,30 , items.sodiumBattery,60),
+});
+DestructionPump.consumePower(2);
 
 //------------------------------Power------------------------------
 
@@ -2059,7 +2089,7 @@ const DSegment = extend(PointDefenseTurret, "Destructor_Segment",{
     hasPower: true,
     size: 2,
     range: 240,
-    bulletDamage: 100,
+    bulletDamage: 240,
     health: 5550,
     reload: 1,
     shootLength: 10,
@@ -2756,8 +2786,8 @@ const Foreshadow = extend(ItemTurret, "Destructor_Foreshadow", {
     requirements: ItemStack.with(Items.copper,1400, Items.silicon,1000 , Items.metaglass,800 , Items.plastanium,500 , Items.surgeAlloy,1000 , items.gold,800 , items.diamond,600 , items.sodiumBattery,1000),
     category: Category.turret,
     buildVisibility: BuildVisibility.shown,
-    maxAmmo: 50,
-    ammoPerShot: 5,
+    maxAmmo: 60,
+    ammoPerShot: 4,
     rotateSpeed: 2.25,
     reload: 200,
     ammoUseEffect: Fx.casing3Double,
@@ -2854,7 +2884,7 @@ Foreshadow.ammo(
             Drawf.light(e.x, e.y, 150, Color.valueOf("ed655a"), 0.9 * e.fout());
         },{}),
         pointEffectSpace: 20,
-        damage: 1350*2,
+        damage: 1350*3,
         pierceDamageFactor: 1,
         length: 640,
         hitShake: 6,
@@ -2862,7 +2892,7 @@ Foreshadow.ammo(
         buildingDamageMultiplier: 0.2,
         armorMultiplier: 0,
         knockback: 33,
-        splashDamage: 1350*2/3,
+        splashDamage: 1350*3/3,
         splashDamageRadius: 32,
         hitEntity(b, entity, health){
             this.super$hitEntity(b, entity, health);
@@ -2957,7 +2987,7 @@ Foreshadow.ammo(
             Drawf.light(e.x, e.y, 150, diamondAmmoBack, 0.9 * e.fout());
         },{}),
         pointEffectSpace: 20,
-        damage: 1350*3,
+        damage: 1350*5,
         pierceDamageFactor: 0.5,
         length: 640,
         hitShake: 6,
@@ -2967,8 +2997,8 @@ Foreshadow.ammo(
         reloadMultiplier: 1/3,
         buildingDamageMultiplier: 0.2,
         armorMultiplier: 0,
-        splashDamage: 1350*3/3,
-        splashDamageRadius: 32,
+        splashDamage: 1350*5/3,
+        splashDamageRadius: 40,
         hitEntity(b, entity, health){
             this.super$hitEntity(b, entity, health);
             if(entity instanceof Unit || entity instanceof Building){
@@ -3077,7 +3107,7 @@ Spectre.ammo(
         trailColor: batteryAmmoBack,
         frontColor: batteryAmmoFront,
         intervalBullet: extend(LightningBulletType,{
-            damage: 40,
+            damage: 75,
             collidesAir: true,
             ammoMultiplier: 1,
             lightningColor: Color.valueOf("ffffff"),
@@ -3103,10 +3133,10 @@ Spectre.ammo(
                 }
             }
         }),
-        bulletInterval: 3,
+        bulletInterval: 1.5,
         lightning: 5,
         lightningLength: 12,
-        lightningDamage: 60,
+        lightningDamage: 110,
         pierce: true,
         shootEffect: Fx.shootBig,
         knockback: 1,
@@ -3121,7 +3151,7 @@ Spectre.ammo(
             }
         }
     }),
-    items.diamond, extend(BasicBulletType, 14, 330, {
+    items.diamond, extend(BasicBulletType, 14, 360, {
         pierceDamageFactor: 0,
         pierceBuilding: false,
         pierceCap: 5,
@@ -3138,7 +3168,7 @@ Spectre.ammo(
         trailColor: diamondAmmoBack,
         frontColor: diamondAmmoFront,
         splashDamage: 180,
-        splashDamageRadius: 48,
+        splashDamageRadius: 60,
         fragBullets: 5,
         ammoMultiplier: 8,
         reloadMultiplier: 1.25,
@@ -3191,7 +3221,7 @@ const Meltdown = extend(LaserTurret, "Destructor_Meltdown", {
     shootSound: Sounds.shootMeltdown,
     loopSound: Sounds.beamMeltdown,
     loopSoundVolume: 2,
-    shootType: extend(ContinuousLaserBulletType, 400, {
+    shootType: extend(ContinuousLaserBulletType, 500, {
         length: 360,
         hitEffect: Fx.hitMeltdown,
         hitColor: Color.valueOf("ed655a"),
@@ -3202,6 +3232,7 @@ const Meltdown = extend(LaserTurret, "Destructor_Meltdown", {
         incendSpread: 5,
         incendAmount: 1,
         ammoMultiplier: 1,
+        knockback: 1.5,
         colors: [Color.valueOf("ed655a"),Color.valueOf("ff968a"),Color.valueOf("ffffff")],
         hitEntity(b, entity, health){
             this.super$hitEntity(b, entity, health);
