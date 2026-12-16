@@ -2827,7 +2827,6 @@ const Atrax = extend(UnitType, "Destructor_Atrax", {
     speed: 0.725,
     hitSize: 13,
     rotateSpeed: 4,
-    targetAir: false,
     health: 2200,
     stepSound: Sounds.walkerStepSmall,
     stepSoundPitch: 1,
@@ -2877,7 +2876,40 @@ Atrax.weapons.add(
             drag: 0.009,
             shootEffect: Fx.shootSmall,
             lifetime: 60,
-            collidesAir: false,
+            hitTile(b, build, x, y, initialHealth, direct){
+                this.super$hitTile(b, build, x, y, initialHealth, direct);
+                if(build != null){
+                    if(build.team != b.team){
+                        build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                        build.healthChanged();
+                        if(build.health <= 0){
+                            build.kill();
+                        }
+                    }
+                }
+            },
+            hitEntity(b, entity, health){
+                this.super$hitEntity(b, entity, health);
+                if(entity instanceof Unit){
+                    entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                }
+            }
+        })
+    }),
+    extend(Weapon, {
+        top: false,
+        shootY: 3,
+        reload: 6,
+        ejectEffect: Fx.none,
+        recoil: 1,
+        x: 7,
+        shootSound: Sounds.shootAtrax,
+        bullet: extend(LiquidBulletType, Liquids.oil, {
+            damage: 60,
+            speed: 3,
+            drag: 0.009,
+            shootEffect: Fx.shootSmall,
+            lifetime: 60,
             hitTile(b, build, x, y, initialHealth, direct){
                 this.super$hitTile(b, build, x, y, initialHealth, direct);
                 if(build != null){
