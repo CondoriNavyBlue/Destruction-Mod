@@ -5015,7 +5015,7 @@ Omura.weapons.add(
         autoTarget: true,
         targetInterval: 0,
         targetSwitchInterval: 1,
-        bullet: extend(BasicBulletType,12,260, {
+        bullet: extend(BasicBulletType,12,300, {
             reflectable: false,
             width: 16,
             height: 23,
@@ -5056,7 +5056,7 @@ Omura.weapons.add(
         inaccuracy: 1.5,
         controllable: false,
         autoTarget: true,
-        bullet: extend(BasicBulletType,12,260, {
+        bullet: extend(BasicBulletType,12,300, {
             reflectable: false,
             width: 16,
             height: 23,
@@ -5112,8 +5112,8 @@ Omura.weapons.add(
             drag: -0.003,
             hitSize: 12,
             keepVelocity: false,
-            splashDamage: 400,
-            splashDamageRadius: 40,
+            splashDamage: 300,
+            splashDamageRadius: 80,
             lifetime: 60,
             trailColor: Color.valueOf("d06b53"),
             backColor: Color.valueOf("d06b53"),
