@@ -1,6 +1,79 @@
 name: DestructionMod
 displayName: Destruction Mod
-description: Mod being created
+description: "
+Development Background
+
+This mod originally started as a mod I developed for Mindustry V7. When updating it to work with V8, I decided to experiment with a different approach to mod development.
+
+I tried creating the entire mod using JavaScript only, without using HJSON at all for defining mod content.
+
+Content
+
+This mod adds enhanced versions of vanilla units, as well as upgraded versions of vanilla turrets.
+
+It also introduces new items, new walls, upgraded versions of some existing structures, and several new status effects.
+
+Additionally, around four new sectors have been added to Serpulo.
+
+Please note that these sectors have not been thoroughly playtested, so I cannot guarantee their difficulty or even whether they are possible to complete.
+
+Notes
+
+I have created enhanced versions of every vanilla unit from T1 to T5, as well as Gamma.
+
+However, as I kept making the higher-tier units stronger and stronger, some of them ended up becoming ridiculously overpowered.
+
+Because of this, I hope you will enjoy simply looking at and experimenting with these units rather than expecting balanced gameplay.
+
+Detailed Information
+
+Since the in-game descriptions do not cover everything in detail, I will explain some of the mod's mechanics here.
+
+Rage
+
+Every enhanced unit added by this mod has an ability called Rage.
+
+This ability increases the unit's stats as its current HP gets closer to zero.
+
+The maximum stat increases for each unit can be found in its database entry.
+
+Special Attack Effect
+
+All attacks performed by enhanced units have a special effect.
+
+In addition to their normal damage, they deal bonus damage equal to 25% of their attack damage.
+
+This bonus damage completely ignores damage reduction and shields, directly damaging the target's HP.
+
+In Mindustry, health multipliers are actually applied as damage reduction rather than directly increasing a unit's HP. Therefore, this bonus damage can bypass the increased durability of enemies in modes such as Eradication.
+
+This effect is also applied to projectiles fired by enhanced turrets.
+
+However, please be aware that this effect may not work correctly with certain types of projectiles.
+
+Regeneration
+
+Enhanced units also have a self-regeneration ability.
+
+Their base regeneration rates are displayed in their respective database entries.
+
+However, if a unit takes no damage for more than 10 seconds, its regeneration rate doubles.
+
+Destructed
+
+This mod also introduces a new debuff called Destructed.
+
+It is an extremely powerful debuff with the following effects:
+
+On application:
+When a unit that is not currently affected by Destructed receives the debuff, it immediately takes 10,000 damage.
+
+On expiration:
+When the debuff wears off, the affected unit takes additional damage based on how long it was affected, ranging from 0 to 10,000 damage. After 15 seconds of being affected, this damage is always 10,000.
+
+Damage properties:
+All damage dealt by Destructed, including its continuous damage, completely ignores both damage reduction and shields.
+"
 author: Condori
 version: 0.8.8
 minGameVersion: 160
