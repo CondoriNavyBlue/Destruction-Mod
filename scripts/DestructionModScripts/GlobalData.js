@@ -22,7 +22,7 @@ Events.run(Trigger.update, () => {
 
 Events.on(UnitDamageEvent, e => {
     let unit = e.unit
-    if(unit != null){
+    if(unit != null && unit.type.minfo != null && unit.type.minfo.mod == Vars.mods.getMod("destructionmod")){
         regentime.put(unit,Time.time);
     }
 });

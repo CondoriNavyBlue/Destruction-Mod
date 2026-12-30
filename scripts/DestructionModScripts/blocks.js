@@ -2350,7 +2350,8 @@ const Ripple = extend(ItemTurret, "Destructor_Ripple", {
     health: 13600,
     depositCooldown: 2,
     shootSound: Sounds.shootRipple,
-    researchCostMultiplier: 1/4
+    researchCostMultiplier: 1/4,
+    unitSort: UnitSorts.grouped
 });
 Ripple.coolant = Ripple.consumeCoolant(0.3),
 Ripple.ammo(

@@ -75,6 +75,6 @@ Damage properties:
 All damage dealt by Destructed, including its continuous damage, completely ignores both damage reduction and shields.
 "
 author: Condori
-version: 0.8.8
+version: 0.9
 minGameVersion: 160
 repo: https://github.com/CondoriNavyBlue/Destruction-Mod

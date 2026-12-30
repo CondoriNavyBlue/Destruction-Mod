@@ -17,7 +17,7 @@ const Gamma = extend(UnitType, "Destructor_Gamma", {
     speed: 5,
     rotateSpeed: 24,
     accel: 0.11,
-    itemCapacity: 100,
+    itemCapacity: 140,
     health: 1200,
     engineOffset: 6,
     hitSize: 11,
@@ -102,6 +102,7 @@ const Dagger = extend(UnitType, "Destructor_Dagger", {
     health: 790,
     stepSoundVolume: 0.4,
     armor: 20,
+    itemCapacity: 60,
     lightRadius: 36.8,
     lightColor: Color.valueOf("ff0000"),
     lightOpacity: 1,
@@ -175,6 +176,7 @@ const Mace = extend(UnitType, "Destructor_Mace",{
     hitSize: 10,
     health: 2150,
     armor: 20,
+    itemCapacity: 80,
     lightRadius: 46,
     lightColor: Color.valueOf("ff0000"),
     lightOpacity: 1,
@@ -259,6 +261,7 @@ const Fortress = extend(UnitType, "Destructor_Fortress",{
     stepSound: Sounds.mechStepSmall,
     stepSoundPitch: 0.8,
     stepSoundVolume: 0.65,
+    itemCapacity: 100,
     lightRadius: 59.8,
     lightColor: Color.valueOf("ff0000"),
     lightOpacity: 1,
@@ -325,12 +328,12 @@ Fortress.weapons.add(
                 hitSize: 8,
                 hitEffect: Fx.blastExplosion,
                 knockback: 0.8,
-                lifetime: 10,
+                lifetime: 5,
                 width: 20,
                 height: 20,
                 collides: false,
                 collidesTiles: false,
-                splashDamage: 150,
+                splashDamage: 170,
                 splashDamageRadius: 40,
                 backColor: Pal.blastAmmoBack,
                 frontColor: Pal.blastAmmoFront,
@@ -359,12 +362,12 @@ Fortress.weapons.add(
                     hitSize: 8,
                     hitEffect: Fx.blastExplosion,
                     knockback: 0.8,
-                    lifetime: 10,
+                    lifetime: 5,
                     width: 20,
                     height: 20,
                     collides: false,
                     collidesTiles: false,
-                    splashDamage: 150,
+                    splashDamage: 160,
                     splashDamageRadius: 40,
                     backColor: Pal.blastAmmoBack,
                     frontColor: Pal.blastAmmoFront,
@@ -393,7 +396,7 @@ Fortress.weapons.add(
                         hitSize: 8,
                         hitEffect: Fx.blastExplosion,
                         knockback: 0.8,
-                        lifetime: 10,
+                        lifetime: 5,
                         width: 20,
                         height: 20,
                         collides: false,
@@ -427,12 +430,12 @@ Fortress.weapons.add(
                             hitSize: 8,
                             hitEffect: Fx.blastExplosion,
                             knockback: 0.8,
-                            lifetime: 10,
+                            lifetime: 5,
                             width: 20,
                             height: 20,
                             collides: false,
                             collidesTiles: false,
-                            splashDamage: 150,
+                            splashDamage: 140,
                             splashDamageRadius: 40,
                             backColor: Pal.blastAmmoBack,
                             frontColor: Pal.blastAmmoFront,
@@ -455,7 +458,182 @@ Fortress.weapons.add(
                                 if(entity instanceof Unit){
                                     entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
                                 }
-                            }
+                            },
+                            fragBullets: 1,
+                            fragBullet: extend(ArtilleryBulletType, 0, 50, "shell", {
+                                hitSize: 8,
+                                hitEffect: Fx.blastExplosion,
+                                knockback: 0.8,
+                                lifetime: 5,
+                                width: 20,
+                                height: 20,
+                                collides: false,
+                                collidesTiles: false,
+                                splashDamage: 130,
+                                splashDamageRadius: 40,
+                                backColor: Pal.blastAmmoBack,
+                                frontColor: Pal.blastAmmoFront,
+                                status: StatusEffects.blasted,
+                                statusDuration: 300,
+                                hitTile(b, build, x, y, initialHealth, direct){
+                                    this.super$hitTile(b, build, x, y, initialHealth, direct);
+                                    if(build != null){
+                                        if(build.team != b.team){
+                                            build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                            build.healthChanged();
+                                            if(build.health <= 0){
+                                                build.kill();
+                                            }
+                                        }
+                                    }
+                                },
+                                hitEntity(b, entity, health){
+                                    this.super$hitEntity(b, entity, health);
+                                    if(entity instanceof Unit){
+                                        entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                    }
+                                },
+                                fragBullets: 1,
+                                fragBullet: extend(ArtilleryBulletType, 0, 50, "shell", {
+                                    hitSize: 8,
+                                    hitEffect: Fx.blastExplosion,
+                                    knockback: 0.8,
+                                    lifetime: 5,
+                                    width: 20,
+                                    height: 20,
+                                    collides: false,
+                                    collidesTiles: false,
+                                    splashDamage: 120,
+                                    splashDamageRadius: 40,
+                                    backColor: Pal.blastAmmoBack,
+                                    frontColor: Pal.blastAmmoFront,
+                                    status: StatusEffects.blasted,
+                                    statusDuration: 300,
+                                    hitTile(b, build, x, y, initialHealth, direct){
+                                        this.super$hitTile(b, build, x, y, initialHealth, direct);
+                                        if(build != null){
+                                            if(build.team != b.team){
+                                                build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                                build.healthChanged();
+                                                if(build.health <= 0){
+                                                    build.kill();
+                                                }
+                                            }
+                                        }
+                                    },
+                                    hitEntity(b, entity, health){
+                                        this.super$hitEntity(b, entity, health);
+                                        if(entity instanceof Unit){
+                                            entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                        }
+                                    },
+                                    fragBullets: 1,
+                                    fragBullet: extend(ArtilleryBulletType, 0, 50, "shell", {
+                                        hitSize: 8,
+                                        hitEffect: Fx.blastExplosion,
+                                        knockback: 0.8,
+                                        lifetime: 5,
+                                        width: 20,
+                                        height: 20,
+                                        collides: false,
+                                        collidesTiles: false,
+                                        splashDamage: 110,
+                                        splashDamageRadius: 40,
+                                        backColor: Pal.blastAmmoBack,
+                                        frontColor: Pal.blastAmmoFront,
+                                        status: StatusEffects.blasted,
+                                        statusDuration: 300,
+                                        hitTile(b, build, x, y, initialHealth, direct){
+                                            this.super$hitTile(b, build, x, y, initialHealth, direct);
+                                            if(build != null){
+                                                if(build.team != b.team){
+                                                    build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                                    build.healthChanged();
+                                                    if(build.health <= 0){
+                                                        build.kill();
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        hitEntity(b, entity, health){
+                                            this.super$hitEntity(b, entity, health);
+                                            if(entity instanceof Unit){
+                                                entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                            }
+                                        },
+                                        fragBullets: 1,
+                                        fragBullet: extend(ArtilleryBulletType, 0, 50, "shell", {
+                                            hitSize: 8,
+                                            hitEffect: Fx.blastExplosion,
+                                            knockback: 0.8,
+                                            lifetime: 5,
+                                            width: 20,
+                                            height: 20,
+                                            collides: false,
+                                            collidesTiles: false,
+                                            splashDamage: 100,
+                                            splashDamageRadius: 40,
+                                            backColor: Pal.blastAmmoBack,
+                                            frontColor: Pal.blastAmmoFront,
+                                            status: StatusEffects.blasted,
+                                            statusDuration: 300,
+                                            hitTile(b, build, x, y, initialHealth, direct){
+                                                this.super$hitTile(b, build, x, y, initialHealth, direct);
+                                                if(build != null){
+                                                    if(build.team != b.team){
+                                                        build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                                        build.healthChanged();
+                                                        if(build.health <= 0){
+                                                            build.kill();
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            hitEntity(b, entity, health){
+                                                this.super$hitEntity(b, entity, health);
+                                                if(entity instanceof Unit){
+                                                    entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                                }
+                                            },
+                                            fragBullets: 1,
+                                            fragBullet: extend(ArtilleryBulletType, 0, 50, "shell", {
+                                                hitSize: 8,
+                                                hitEffect: Fx.blastExplosion,
+                                                knockback: 0.8,
+                                                lifetime: 5,
+                                                width: 20,
+                                                height: 20,
+                                                collides: false,
+                                                collidesTiles: false,
+                                                splashDamage: 90,
+                                                splashDamageRadius: 40,
+                                                backColor: Pal.blastAmmoBack,
+                                                frontColor: Pal.blastAmmoFront,
+                                                status: StatusEffects.blasted,
+                                                statusDuration: 300,
+                                                hitTile(b, build, x, y, initialHealth, direct){
+                                                    this.super$hitTile(b, build, x, y, initialHealth, direct);
+                                                    if(build != null){
+                                                        if(build.team != b.team){
+                                                            build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                                            build.healthChanged();
+                                                            if(build.health <= 0){
+                                                                build.kill();
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                hitEntity(b, entity, health){
+                                                    this.super$hitEntity(b, entity, health);
+                                                    if(entity instanceof Unit){
+                                                        entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                                                    }
+                                                }
+                                            })
+                                        })
+                                    })
+                                })
+                            })
                         })
                     })
                 })
@@ -484,6 +662,7 @@ const Scepter = extend(UnitType, "Destructor_Scepter", {
     stepSoundPitch: 0.9,
     stepSoundVolume: 0.35,
     singleTarget: true,
+    itemCapacity: 160,
     lightRadius: 101.2,
     lightColor: Color.valueOf("ff0000"),
     lightOpacity: 1,
@@ -608,7 +787,7 @@ Scepter.weapons.add(
             collidesTiles: true,
             collidesAir: true,
             splashDamageRadius: 48,
-            splashDamage: 128,
+            splashDamage: 180,
             backColor: Pal.blastAmmoBack,
             frontColor: Pal.blastAmmoFront,
             status: StatusEffects.blasted,
@@ -630,7 +809,42 @@ Scepter.weapons.add(
                 if(entity instanceof Unit){
                     entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
                 }
-            }
+            },
+            fragBullets: 1,
+            fragBullet: extend(ArtilleryBulletType, 0, 50, "shell", {
+                hitSize: 8,
+                hitEffect: Fx.blastExplosion,
+                knockback: 0.8,
+                lifetime: 10,
+                width: 20,
+                height: 20,
+                collides: false,
+                collidesTiles: false,
+                splashDamage: 120,
+                splashDamageRadius: 48,
+                backColor: Pal.blastAmmoBack,
+                frontColor: Pal.blastAmmoFront,
+                status: StatusEffects.blasted,
+                statusDuration: 300,
+                hitTile(b, build, x, y, initialHealth, direct){
+                    this.super$hitTile(b, build, x, y, initialHealth, direct);
+                    if(build != null){
+                        if(build.team != b.team){
+                            build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                            build.healthChanged();
+                            if(build.health <= 0){
+                                build.kill();
+                            }
+                        }
+                    }
+                },
+                hitEntity(b, entity, health){
+                    this.super$hitEntity(b, entity, health);
+                    if(entity instanceof Unit){
+                        entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                    }
+                }
+            })
         })
     }),
 );
@@ -1470,14 +1684,14 @@ Antumbra.weapons.add(
         bullet: extend(MissileBulletType, {
             hitShake: 1.5,
             speed: 3,
-            damage: 80,
+            damage: 60,
             width: 8,
             height: 8,
             drag: -0.003,
             homingRange: 60,
             keepVelocity: false,
             splashDamageRadius: 40,
-            splashDamage: 200,
+            splashDamage: 180,
             lifetime: 70,
             trailColor: Color.valueOf("d06b53"),
             backColor: Color.valueOf("d06b53"),
@@ -1505,7 +1719,36 @@ Antumbra.weapons.add(
                 if(entity instanceof Unit){
                     entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
                 }
-            }
+            },
+            fragSpread: 0,
+            fragRandomSpread: 0,
+            fragBullets: 1,
+            fragBullet: extend(ShrapnelBulletType,{
+                length: 60,
+                damage: 150,
+                fromColor: Color.valueOf("d06b53"),
+                toColor: Color.valueOf("ffa665"),
+                width: 12,
+                serrations: 0,
+                hitTile(b, build, x, y, initialHealth, direct){
+                    this.super$hitTile(b, build, x, y, initialHealth, direct);
+                    if(build != null){
+                        if(build.team != b.team){
+                            build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                            build.healthChanged();
+                            if(build.health <= 0){
+                                build.kill();
+                            }
+                        }
+                    }
+                },
+                hitEntity(b, entity, health){
+                    this.super$hitEntity(b, entity, health);
+                    if(entity instanceof Unit){
+                        entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                    }
+                },
+            })
         })
     }),
     extend(Weapon, "destructionmod-Destructor_Large_Bullet_Mount", {
@@ -3233,7 +3476,7 @@ let ArkyidSap = extend(SapBulletType,{
         }
     }
 });
-Arkyid.weapons.add(
+Arkyid.weapons.addAll(
     extend(Weapon,"destructionmod-Destructor_Spiroct_Weapon",{
         reload: 9,
         x: 4,
@@ -3258,11 +3501,90 @@ Arkyid.weapons.add(
         shootSound: Sounds.shootSap,
         bullet: ArkyidSap
     }),
+    extend(Weapon,"destructionmod-Destructor_Spiroct_Weapon",{
+        reload: 60,
+        x: 0,
+        y: 0,
+        rotate: true,
+        shootSound: Sounds.shootAvert,
+        shoot: new ShootMulti(
+            extend(ShootSpread,{
+                spread: 20,
+                shots: 3
+            }),
+            extend(ShootPattern,{
+                shots: 5,
+                shotDelay: 3
+            })
+        ),
+        bullet: extend(BasicBulletType,3,100,"circle-bullet",{
+            shrinkX: 0,
+            shrinkY: 0,
+            width: 6,
+            height: 6,
+            lifetime: 60,
+            lightning: 2,
+            lightningLength: 3,
+            lightningLengthRand: 8,
+            lightningColor: Pal.sapBullet,
+            lightnigDamage: 60,
+            backColor: Pal.sapBulletBack,
+            frontColor: Pal.sapBullet,
+            shootEffect: Fx.shootSmall,
+            trailColor: Pal.sapBulletBack,
+            trailLength: 4,
+            trailWidth: 3,
+            hitTile(b, build, x, y, initialHealth, direct){
+                this.super$hitTile(b, build, x, y, initialHealth, direct);
+                if(build != null){
+                    if(build.team != b.team){
+                        build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                        build.healthChanged();
+                        if(build.health <= 0){
+                            build.kill();
+                        }
+                    }
+                }
+            },
+            hitEntity(b, entity, health){
+                this.super$hitEntity(b, entity, health);
+                if(entity instanceof Unit){
+                    entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                }
+            },
+            fragSpread: 0,
+            fragRandomSpread: 0,
+            fragBullets: 1,
+            fragBullet: extend(LaserBulletType,100,{
+                hitTile(b, build, x, y, initialHealth, direct){
+                    this.super$hitTile(b, build, x, y, initialHealth, direct);
+                    if(build != null){
+                        if(build.team != b.team){
+                            build.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                            build.healthChanged();
+                            if(build.health <= 0){
+                                build.kill();
+                            }
+                        }
+                    }
+                },
+                hitEntity(b, entity, health){
+                    this.super$hitEntity(b, entity, health);
+                    if(entity instanceof Unit){
+                        entity.health -= Math.max(b.type.splashDamage, b.type.damage)/4 * b.damageMultiplier();
+                    }
+                },
+                width: 12,
+                length: 120,
+                colors: [Pal.sapBulletBack,Pal.sapBullet,Color.valueOf("ffffff")],
+            })
+        })
+    }),
     extend(Weapon,"destructionmod-Destructor_Large_Purple_Mount",{
         x: 9,
         y: -7,
         shootY: 7,
-        reload: 30,
+        reload: 45,
         shake: 3,
         rotateSpeed: 2.2,
         ejectEffect: Fx.casing1,
@@ -3297,7 +3619,6 @@ Arkyid.weapons.add(
             width: 20,
             height: 20,
             collidesTiles: true,
-            ammoMultiplier: 4,
             splashDamageRadius: 70,
             splashDamage: 200,
             backColor: Pal.sapBulletBack,
@@ -3306,7 +3627,7 @@ Arkyid.weapons.add(
             lightning: 6,
             lightningLength: 12,
             lightningLengthRand: 4,
-            lightnigDamage: 50,
+            lightnigDamage: 80,
             smokeEffect: Fx.shootBigSmoke2,
             shake: 5,
             status: StatusEffects.sapped,
@@ -3324,7 +3645,7 @@ Arkyid.abilities.add(
         angle: 80,
         regen: 300/60,
         cooldown: 60*10,
-        max: 6000,
+        max: 6200,
         y: -20,
         width: 6,
         whenShooting: false,
@@ -3799,8 +4120,8 @@ const Mono = extend(UnitType, "Miner_Mono", {
     wreckSoundVolume: 0.7,
     deathSoundVolume: 0.7,
     mineTier: 4,
-    mineSpeed: 6,
-    itemCapacity: 30,
+    mineSpeed: 10,
+    itemCapacity: 40,
     engineColor: Color.valueOf("ed655a"),
     trailLength: 17.5,
     trailColor: Color.valueOf("ed655a"),
@@ -3844,6 +4165,7 @@ const Poly = extend(UnitType, "Builder_Poly", {
     hitSize: 9,
     lowAltitude: true,
     wreckSoundVolume: 0.9,
+    itemCapacity: 60,
     engineColor: Color.valueOf("ed655a"),
     trailLength: 15,
     trailColor: Color.valueOf("ed655a"),
@@ -5033,7 +5355,7 @@ const Omura = extend(UnitType, "Destructor_Omura", {
     }
 });
 Omura.constructor = () => extend(UnitWaterMove, {});
-Omura.weapons.add(
+Omura.weapons.addAll(
     extend(Weapon, "destructionmod-Destructor_Large_Artillery", {
         y: -18,
         x: 18,
@@ -5175,9 +5497,7 @@ Omura.weapons.add(
                 }
             }
         })
-    })
-);
-Omura.weapons.add(
+    }),
     extend(Weapon, {
         draw(unit, mount){
             let Z = Draw.z();
@@ -7049,9 +7369,8 @@ Events.on(UnitSpawnEvent, event => {
 });
 
 Events.on(ContentInitEvent, () => {
-    let mod = Vars.mods.getMod("destructionmod");
     Vars.content.units().each(unit => {
-        if(unit.minfo != null && unit.minfo.mod == mod){
+        if(unit.minfo != null && unit.minfo.mod == Vars.mods.getMod("destructionmod")){
             Vars.content.statusEffects().each(status => {
                 if(status.damageMultiplier < 1 || status.healthMultiplier < 1 || status.speedMultiplier < 1 || status.reloadMultiplier < 1 || status.buildSpeedMultiplier < 1 || status.disarm || status.transitionDamage > 0 || status.damage > 0 || status.intervalDamage > 0){
                     if(status != statusEffects.destructed){
