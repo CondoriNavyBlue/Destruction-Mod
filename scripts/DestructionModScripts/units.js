@@ -3506,6 +3506,7 @@ Arkyid.weapons.addAll(
         x: 0,
         y: 0,
         rotate: true,
+        rotateSpeed: 2,
         shoot: new ShootMulti(
             extend(ShootSpread,{
                 spread: 20,
