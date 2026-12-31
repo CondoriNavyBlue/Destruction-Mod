@@ -6385,9 +6385,15 @@ Aegires.weapons.add(
         reload: 45,
         rotate: true,
         rotateSpeed: 16,
-        shoot: extend(ShootPattern,{
-            shots: 32
-        }),
+        shoot: new ShootMulti(
+            extend(ShootPattern,{
+                shots: 32
+            }),
+            extend(ShootPattern,{
+                shots:2,
+                shotDelay: 5
+            })
+        ),
         ejectEffect: Fx.none,
         inaccuracy: 180,
         shootSound: Sounds.shootPulsar,
@@ -6395,9 +6401,9 @@ Aegires.weapons.add(
         bullet: extend(LightningBulletType,{
             lightningColor: Color.valueOf("ed655a"),
             hitColor: Color.valueOf("ed655a"),
-            damage: 280,
+            damage: 150,
             lightningLength: 10,
-            lightningLengthRand: 20,
+            lightningLengthRand: 24,
             lightningType: extend(BulletType,0.0001,0,{
                 lifetime: Fx.lightning.lifetime,
                 hitEffect: Fx.hitLancer,
@@ -6430,10 +6436,10 @@ Aegires.weapons.add(
 Aegires.abilities.add(
     abilities.rage(4),
     abilities.regen(500),
-    extend(EnergyFieldAbility, 160, 50, 208, {
+    extend(EnergyFieldAbility, 200, 50, 240, {
         color: Color.valueOf("ed655a"),
         maxTargets: 32,
-        healPercent: 1
+        healPercent: 2
     })
 );
 
