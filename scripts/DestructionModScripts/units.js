@@ -3506,7 +3506,6 @@ Arkyid.weapons.addAll(
         x: 0,
         y: 0,
         rotate: true,
-        shootSound: Sounds.shootAvert,
         shoot: new ShootMulti(
             extend(ShootSpread,{
                 spread: 20,
@@ -3534,6 +3533,7 @@ Arkyid.weapons.addAll(
             trailColor: Pal.sapBulletBack,
             trailLength: 4,
             trailWidth: 3,
+            hitSound: Sounds.shootAvert,
             hitTile(b, build, x, y, initialHealth, direct){
                 this.super$hitTile(b, build, x, y, initialHealth, direct);
                 if(build != null){
